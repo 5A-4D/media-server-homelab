@@ -9,14 +9,25 @@ lifecycle, two separate network paths, access controls, diagnostic helpers,
 media verification and recovery procedures. Jellyfin, qBittorrent, Gluetun,
 Tailscale and the other upstream tools remain their authors' software.
 
-This is a **private, sanitized portfolio snapshot** of an existing homelab.
+This is a **sanitized portfolio snapshot** of an existing homelab.
 Examples use fictional paths, service identities and documentation networks.
 No media, library screenshots, VPN profile, account data or live endpoint is
 included. Publication did not change or restart the running installation.
 
+## Homelab case study
+
+Read the [full homelab write-up](docs/homelab-case-study.md) for the platform,
+design decisions, storage workflow, private access, automation and configuration
+review across the connected projects.
+
+![Detailed logical homelab architecture](docs/images/homelab-architecture.png)
+
+[Full-size architecture](docs/images/homelab-architecture.png) ·
+[Editable vector diagram](docs/images/homelab-architecture.svg)
+
 ## How it works
 
-![Media server architecture and intake boundaries](docs/images/architecture.png)
+[Media-service architecture detail](docs/images/architecture.png)
 
 **Playback:** an approved device reaches Jellyfin through the trusted LAN or
 private Tailscale path. Jellyfin reads the library, uses its own configuration
@@ -89,6 +100,7 @@ applied to the existing homelab.
 
 | Document | What it covers |
 | --- | --- |
+| [Homelab case study](docs/homelab-case-study.md) | The complete lab narrative, connected projects, design decisions and detailed architecture. |
 | [Architecture](docs/architecture.md) | Playback, private access, VPN isolation, intake and integration boundaries. |
 | [Deployment](docs/deployment.md) | Reference configuration, service identities, VPN settings, GPU override and startup order. |
 | [Storage](docs/storage.md) | Persistent mounts, permissions, folder layout, naming, conflict checks and copy/hardlink trade-offs. |
@@ -112,5 +124,5 @@ continuous monitoring, guaranteed anonymity, or guaranteed malware-free media.
 
 The source installation remains independent. No automatic commits, updates or
 synchronization with this portfolio repository are configured. No open-source
-license has been selected for the original documentation/helpers in this private
+license has been selected for the original documentation/helpers in this
 snapshot; upstream software keeps its own licensing.

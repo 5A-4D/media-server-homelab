@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1740" viewBox="0 0 2000 1740" role="img" aria-labelledby="title description">
+<title id="title">Linux homelab: logical architecture and service boundaries</title>
+<desc id="description">A square-cornered architecture diagram. Approved clients use Tailscale for selected private services; the Android TV launcher requests a filtered dashboard; Discord users reach Jarvis through Discord's API. The Linux host runs Jellyfin, the dashboard backend, Jarvis, host collectors and a download client sharing Gluetun's WireGuard network namespace. Media libraries are read-only in Jellyfin. Download staging passes through inspection and an owner-approved release to the library. A separate Raspberry Pi is managed through OpenSSH over Tailscale. No real network addresses, account identifiers or credentials are shown.</desc>
+<defs>
+<marker id="access" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d2b679"/></marker>
+<marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#69c5b8"/></marker>
+<marker id="app" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#8ecbff"/></marker>
+<marker id="vpn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b5a1ed"/></marker>
+</defs>
+<style>
+text{font-family:DejaVu Sans,Arial,sans-serif}
+.title{font-size:44px;font-weight:700;fill:#f1eadc}
+.section{font-size:18px;letter-spacing:2px;font-weight:700;fill:#d2b679}
+.heading{font-size:24px;font-weight:700;fill:#edf2f7}
+.body{font-size:18px;fill:#c6d0dd}
+.small{font-size:16px;fill:#a9b9cc}
+.label{font-size:15px;font-weight:700;fill:#c6d0dd}
+</style>
+<rect width="2000" height="1740" fill="#0d1117"/>
+
+<text x="80" y="72" class="title">LINUX HOMELAB</text>
+<text x="82" y="113" class="section">PRIVATE ACCESS · MEDIA SERVICES · AUTOMATION · REMOTE MANAGEMENT</text>
+<text x="80" y="163" class="section">01  CLIENTS AND CONNECTION PATHS</text>
+<g data-box="clients">
+<rect x="80" y="200" width="400" height="150" fill="#131e2c" stroke="#d2b679"/>
+<text x="100" y="238" class="heading">Approved client devices</text>
+<text x="100" y="275" class="body">Playback and administration</text>
+<text x="100" y="302" class="body">Trusted LAN or private overlay</text>
+<text x="100" y="329" class="body">Selected service access</text>
+</g>
+<g data-box="tv">
+<rect x="560" y="200" width="400" height="150" fill="#131e2c" stroke="#8ecbff"/>
+<text x="580" y="238" class="heading">Android TV launcher</text>
+<text x="580" y="275" class="body">Bundled local dashboard</text>
+<text x="580" y="302" class="body">App shortcuts and selected widgets</text>
+<text x="580" y="329" class="body">Remote-control navigation</text>
+</g>
+<g data-box="discord">
+<rect x="1040" y="200" width="400" height="150" fill="#131e2c" stroke="#8ecbff"/>
+<text x="1060" y="238" class="heading">Discord users</text>
+<text x="1060" y="275" class="body">Text, images and voice</text>
+<text x="1060" y="302" class="body">Owner and restricted public routes</text>
+<text x="1060" y="329" class="body">Verified reply delivery</text>
+</g>
+<g data-box="pi">
+<rect x="1520" y="200" width="400" height="150" fill="#131e2c" stroke="#d2b679"/>
+<text x="1540" y="238" class="heading">Raspberry Pi</text>
+<text x="1540" y="275" class="body">Separate management endpoint</text>
+<text x="1540" y="302" class="body">Dedicated key and pinned host key</text>
+<text x="1540" y="329" class="body">Explicit target-identity checks</text>
+</g>
+<g data-box="private">
+<rect x="80" y="385" width="400" height="90" fill="#131e2c" stroke="#d2b679"/>
+<text x="100" y="417" class="heading">Tailscale / private access</text>
+<text x="100" y="446" class="body">Playback and management path</text>
+</g>
+<g data-box="tv-link">
+<rect x="560" y="385" width="400" height="90" fill="#131e2c" stroke="#8ecbff"/>
+<text x="580" y="417" class="heading">Private dashboard request</text>
+<text x="580" y="446" class="body">API key and client allowlist</text>
+</g>
+<g data-box="discord-link">
+<rect x="1040" y="385" width="400" height="90" fill="#131e2c" stroke="#8ecbff"/>
+<text x="1060" y="417" class="heading">Discord gateway / API</text>
+<text x="1060" y="446" class="body">Request, reply and event traffic</text>
+</g>
+<g data-box="ssh">
+<rect x="1520" y="385" width="400" height="90" fill="#131e2c" stroke="#d2b679"/>
+<text x="1540" y="417" class="heading">OpenSSH over Tailscale</text>
+<text x="1540" y="446" class="body">Ordinary remote-user permissions</text>
+</g>
+<path d="M280 350V380" fill="none" stroke="#d2b679" stroke-width="2.5" marker-start="url(#access)" marker-end="url(#access)"/>
+<path d="M280 475V520" fill="none" stroke="#d2b679" stroke-width="2.5" marker-start="url(#access)" marker-end="url(#access)"/>
+<path d="M760 350V380" fill="none" stroke="#8ecbff" stroke-width="2.5" marker-start="url(#app)" marker-end="url(#app)"/>
+<path d="M760 475V520" fill="none" stroke="#8ecbff" stroke-width="2.5" marker-start="url(#app)" marker-end="url(#app)"/>
+<path d="M1240 350V380" fill="none" stroke="#8ecbff" stroke-width="2.5" marker-start="url(#app)" marker-end="url(#app)"/>
+<path d="M1240 475V520" fill="none" stroke="#8ecbff" stroke-width="2.5" marker-start="url(#app)" marker-end="url(#app)"/>
+<path d="M1720 385V355" fill="none" stroke="#d2b679" stroke-width="2.5" marker-end="url(#access)"/>
+<rect x="50" y="525" width="1900" height="1010" fill="#101821" stroke="#566274"/>
+<text x="80" y="565" class="section">02  PRIMARY LINUX HOST</text>
+<text x="1920" y="565" class="small" text-anchor="end">Intel Core i7-7700HQ · ~16 GB RAM · ~920 GiB data filesystem</text>
+<text x="80" y="603" class="small">Aligned columns show playback, TV data and Discord request paths. Host jobs manage the separate Pi.</text>
+<path d="M280 615V645" fill="none" stroke="#d2b679" stroke-width="2.5" marker-end="url(#access)"/>
+<path d="M760 615V645" fill="none" stroke="#8ecbff" stroke-width="2.5" marker-end="url(#app)"/>
+<path d="M1240 615V645" fill="none" stroke="#8ecbff" stroke-width="2.5" marker-end="url(#app)"/>
+<g data-box="jellyfin">
+<rect x="80" y="650" width="400" height="170" fill="#131e2c" stroke="#8ecbff"/>
+<text x="100" y="688" class="heading">Jellyfin</text>
+<text x="100" y="725" class="body">Playback and library indexing</text>
+<text x="100" y="752" class="body">Own writable configuration / cache</text>
+<text x="100" y="779" class="body">Selected GPU render-device mapping</text>
+</g>
+<g data-box="dashboard">
+<rect x="560" y="650" width="400" height="170" fill="#131e2c" stroke="#8ecbff"/>
+<text x="580" y="688" class="heading">TV dashboard backend</text>
+<text x="580" y="725" class="body">Python API and local collectors</text>
+<text x="580" y="752" class="body">Filtered JSON for the TV interface</text>
+<text x="580" y="779" class="body">Fresh / cached display state</text>
+</g>
+<g data-box="jarvis">
+<rect x="1040" y="650" width="400" height="170" fill="#131e2c" stroke="#8ecbff"/>
+<text x="1060" y="688" class="heading">Jarvis Discord assistant</text>
+<text x="1060" y="725" class="body">Context, reminders and voice input</text>
+<text x="1060" y="752" class="body">Deterministic operational commands</text>
+<text x="1060" y="779" class="body">Scoped CLI request handling</text>
+</g>
+<g data-box="supervision">
+<rect x="1520" y="650" width="400" height="170" fill="#131e2c" stroke="#d2b679"/>
+<text x="1540" y="688" class="heading">Host supervision</text>
+<text x="1540" y="725" class="body">systemd and Compose lifecycle</text>
+<text x="1540" y="752" class="body">Storage-mount dependencies</text>
+<text x="1540" y="779" class="body">Heartbeat and status jobs</text>
+</g>
+<path d="M1720 650V625H1970V430H1925" fill="none" stroke="#d2b679" stroke-width="2.5" marker-end="url(#access)"/>
+<g data-box="library">
+<rect x="80" y="920" width="400" height="190" fill="#131e2c" stroke="#69c5b8"/>
+<text x="100" y="958" class="heading">L1 · Media library</text>
+<text x="100" y="995" class="body">Movies / shows / music</text>
+<text x="100" y="1022" class="body">Read-only Jellyfin library binds</text>
+<text x="100" y="1049" class="body">Separate from download staging</text>
+</g>
+<g data-box="feed">
+<rect x="560" y="920" width="400" height="190" fill="#131e2c" stroke="#69c5b8"/>
+<text x="580" y="958" class="heading">Selected display feed</text>
+<text x="580" y="995" class="body">Filtered JSON snapshots</text>
+<text x="580" y="1022" class="body">Reminders, service status and usage</text>
+<text x="580" y="1049" class="body">Anonymous availability only</text>
+</g>
+<g data-box="app-state">
+<rect x="1040" y="920" width="400" height="190" fill="#131e2c" stroke="#69c5b8"/>
+<text x="1060" y="958" class="heading">Jarvis application state</text>
+<text x="1060" y="995" class="body">Conversation and reminder stores</text>
+<text x="1060" y="1022" class="body">Scoped application context</text>
+<text x="1060" y="1049" class="body">Progress and request telemetry</text>
+</g>
+<g data-box="collectors">
+<rect x="1520" y="920" width="400" height="190" fill="#131e2c" stroke="#d2b679"/>
+<text x="1540" y="958" class="heading">Collectors and checks</text>
+<text x="1540" y="995" class="body">Selected service / heartbeat state</text>
+<text x="1540" y="1022" class="body">Read-only topology and mount audit</text>
+<text x="1540" y="1049" class="body">Fixed, sanitized report fields</text>
+</g>
+<path d="M280 820V915" fill="none" stroke="#69c5b8" stroke-width="2.5" marker-end="url(#data)"/>
+<text x="300" y="875" class="label">Read only</text>
+<path d="M760 920V825" fill="none" stroke="#69c5b8" stroke-width="2.5" marker-end="url(#data)"/>
+<text x="780" y="875" class="label">Read feed</text>
+<path d="M1240 820V915" fill="none" stroke="#69c5b8" stroke-width="2.5" marker-start="url(#data)" marker-end="url(#data)"/>
+<text x="1260" y="875" class="label">Application state</text>
+<path d="M1720 820V915" fill="none" stroke="#d2b679" stroke-width="2.5" marker-end="url(#access)"/>
+<text x="1740" y="875" class="label">Host jobs</text>
+<path d="M1720 1110V1125H760V1115" fill="none" stroke="#69c5b8" stroke-width="2.5" marker-end="url(#data)"/>
+<rect x="80" y="1140" width="1840" height="45" fill="#132725" stroke="#355850"/>
+<text x="102" y="1169" class="body">MEDIA / STAGING FILESYSTEM: noexec · nosuid · nodev    |    Application state and cache have separate roles.</text>
+<rect x="70" y="1210" width="960" height="270" fill="#161a28" stroke="#6a5b98"/>
+<text x="92" y="1244" class="section">SHARED DOWNLOAD NETWORK NAMESPACE</text>
+<g data-box="downloader">
+<rect x="90" y="1275" width="400" height="160" fill="#131e2c" stroke="#b5a1ed"/>
+<text x="110" y="1313" class="heading">qBittorrent</text>
+<text x="110" y="1350" class="body">Non-root download client</text>
+<text x="110" y="1377" class="body">Configuration and staging mounts</text>
+<text x="110" y="1404" class="body">No independent port publishing</text>
+</g>
+<g data-box="gateway">
+<rect x="610" y="1275" width="400" height="160" fill="#131e2c" stroke="#b5a1ed"/>
+<text x="630" y="1313" class="heading">Gluetun / WireGuard</text>
+<text x="630" y="1350" class="body">Separate download tunnel</text>
+<text x="630" y="1377" class="body">Read-only private profile mount</text>
+<text x="630" y="1404" class="body">Gateway firewall and DNS</text>
+</g>
+<path d="M490 1355H605" fill="none" stroke="#b5a1ed" stroke-width="2.5" marker-end="url(#vpn)"/>
+<text x="512" y="1338" class="label">Network</text>
+<g data-box="staging">
+<rect x="1100" y="1275" width="360" height="160" fill="#131e2c" stroke="#69c5b8"/>
+<text x="1120" y="1313" class="heading">Download staging</text>
+<text x="1120" y="1350" class="body">Incomplete / complete areas</text>
+<text x="1120" y="1377" class="body">Outside the playback library</text>
+<text x="1120" y="1404" class="body">Selected-item review</text>
+</g>
+<g data-box="release">
+<rect x="1540" y="1275" width="380" height="160" fill="#131e2c" stroke="#69c5b8"/>
+<text x="1560" y="1313" class="heading">Inspection and approval</text>
+<text x="1560" y="1350" class="body">Magic / streams / piece hashes</text>
+<text x="1560" y="1377" class="body">Sidecars and scan coverage</text>
+<text x="1560" y="1404" class="body">Destination and conflict checks</text>
+</g>
+<path d="M290 1435V1500H1280V1440" fill="none" stroke="#69c5b8" stroke-width="2.5" marker-end="url(#data)"/>
+<text x="1080" y="1484" class="label">Staging writes</text>
+<path d="M1460 1355H1535" fill="none" stroke="#69c5b8" stroke-width="2.5" marker-end="url(#data)"/>
+<text x="1474" y="1338" class="label">Review</text>
+<path d="M1730 1435V1465" fill="none" stroke="#69c5b8" stroke-width="2.5" marker-end="url(#data)"/>
+<rect x="1540" y="1470" width="380" height="50" fill="#142321" stroke="#4e8276"/>
+<text x="1560" y="1501" class="body">Owner-approved release to L1</text>
+<path d="M810 1435V1575" fill="none" stroke="#0d1117" stroke-width="9"/>
+<path d="M810 1435V1575" fill="none" stroke="#b5a1ed" stroke-width="2.5" marker-end="url(#vpn)"/>
+<g data-box="exit">
+<rect x="610" y="1580" width="400" height="105" fill="#131e2c" stroke="#b5a1ed"/>
+<text x="630" y="1612" class="heading">VPN exit / content sources</text>
+<text x="630" y="1641" class="body">Encrypted download egress</text>
+</g>
+<text x="80" y="1600" class="section">READ-ONLY REVIEW / 29 NOV 2026</text>
+<text x="80" y="1634" class="small">16 selected configuration checks passed</text>
+<text x="80" y="1662" class="small">Five host services running</text>
+<text x="1100" y="1600" class="section">FLOW LEGEND</text>
+<path d="M1100 1627H1145" stroke="#d2b679" stroke-width="3"/>
+<text x="1158" y="1632" class="small">Private access / host control</text>
+<path d="M1530 1627H1575" stroke="#69c5b8" stroke-width="3"/>
+<text x="1588" y="1632" class="small">Host data / storage</text>
+<path d="M1100 1660H1145" stroke="#8ecbff" stroke-width="3"/>
+<text x="1158" y="1665" class="small">Application request / reply</text>
+<path d="M1530 1660H1575" stroke="#b5a1ed" stroke-width="3"/>
+<text x="1588" y="1665" class="small">Download network / egress</text>
+<text x="80" y="1715" class="small">Logical architecture · generic node labels · no private endpoints, credentials, account identifiers or media records.</text>
+</svg>

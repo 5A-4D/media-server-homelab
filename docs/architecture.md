@@ -1,5 +1,19 @@
 # Architecture and data flows
 
+## Full homelab overview
+
+![Logical architecture of the complete homelab](images/homelab-architecture.png)
+
+[Full-size image](images/homelab-architecture.png) ·
+[Editable SVG](images/homelab-architecture.svg) ·
+[Case study](homelab-case-study.md)
+
+The overall view connects host services, the TV interface, Discord, media
+storage and the separate Pi management path. Both diagram images use square
+corners and generic labels. They contain no private endpoints or credentials.
+
+## Media-services view
+
 The deployed homelab has a streaming service on the host's ordinary network and
 a download client in a separate VPN gateway namespace. Paths, clients and
 networks below are generalized. The examples use safer loopback publishing;

@@ -3,6 +3,19 @@
 Prepared November 20, 2026. This is an integration case study derived from an
 existing local deployment, not a claim to authorship of the upstream services.
 
+## November 29 configuration review
+
+The case-study update included a fresh read-only configuration audit: all 16
+selected checks passed, and the six manual-validation categories remained
+outside that audit. The review confirmed the configured namespace and storage
+boundaries without restarting services or moving media. Separate observations
+confirmed healthy status for Jellyfin, the gateway, Jarvis and the TV backend,
+with the download client running.
+
+The broader architecture connects these observed host services with the TV and
+Pi management projects. Its generic labels describe logical relationships;
+the update did not contact the Pi or perform an on-device TV test.
+
 ## Evidence categories
 
 | Category | What it supports |
@@ -99,6 +112,6 @@ details, library exports/screenshots, account identifiers, device addresses,
 VPN keys/profiles, cookies, credentials, databases, logs and private receipts
 remain outside the snapshot. No calendar or conversation content was accessed.
 
-The repository remains private for owner review. The original installation and
+The sanitized repository is public. The original installation and
 source files stay separate, and publication adds no automatic sync or future
 commit workflow.
